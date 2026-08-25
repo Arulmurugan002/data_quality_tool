@@ -1,0 +1,53 @@
+{
+    "app": {
+        "name": "Data Quality Assessment Tool",
+        "version": "2.0.0",
+        "description": "Automated quality assessment for IT ticket resolution notes"
+    },
+    "common_information": {
+        "base_folder_path": "C:\\Users\\Z00591RD\\OneDrive - Siemens Energy\\data_quality_tool",
+        "scoring_weights": {
+            "completeness": 0.2,
+            "length": 0.25,
+            "sentiment": 0.1,
+            "keywords": 0.35,
+            "grammar": 0.1
+        }
+    },
+    "teams": {
+        "wp": {
+            "name": "Windpower",
+            "enabled": true,
+            "input_dir": "data\\input\\wp_data",
+            "output_dir": "data\\output\\wp_output",
+            "input_file": "wp_june_july_26.csv",
+            "column_name": "Resolution notes",
+            "incident_column": "Number",
+            "resolved_by_column": "Resolved by",
+            "check_reopen_info": true
+        },
+        "se": {
+            "name": "Siemens Energy",
+            "enabled": true,
+            "input_dir": "data\\input\\se_data",
+            "output_dir": "data\\output\\se_output",
+            "input_file": "se_april_may_26.csv",
+            "column_name": "Resolution notes",
+            "incident_column": "Number",
+            "resolved_by_column": "Resolved by",
+            "check_reopen_info": false
+        }
+    },
+    "logging": {
+        "log_level": "INFO",
+        "log_format": "%(asctime)s | %(levelname)-8s | %(name)s | %(funcName)s:%(lineno)d | %(message)s",
+        "log_file": "dqt_app.log",
+        "max_bytes": 5242880,
+        "backup_count": 3
+    },
+    "output": {
+        "output_suffix": "_assessment_results",
+        "histogram_suffix": "_histogram",
+        "encoding": "utf-8"
+    }
+}

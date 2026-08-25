@@ -1,0 +1,29 @@
+# =============================================================================
+# Data Quality Assessment Tool (DQT) — Python Dependencies
+# =============================================================================
+# Install: pip install -r requirements.txt
+# Python:  >= 3.10
+# =============================================================================
+
+# --- Data Processing --------------------------------------------------------
+pandas>=2.0.0
+
+# --- Excel I/O --------------------------------------------------------------
+openpyxl>=3.1.0          # Reading .xlsx input files (used by pd.read_excel)
+xlsxwriter>=3.1.0        # Writing .xlsx output files (fast, rich formatting)
+
+# --- Sentiment Analysis -----------------------------------------------------
+textblob>=0.17.1         # TextBlob for sentiment polarity scoring
+
+# --- Visualization ----------------------------------------------------------
+matplotlib>=3.7.0        # Histogram generation
+
+# --- Testing (dev only) -----------------------------------------------------
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+
+fastapi==0.115.0
+uvicorn==0.30.0
+sqlalchemy==2.0.35
+pydantic==2.9.0
+python-multipart==0.0.9

@@ -1,0 +1,39 @@
+# Python virtual environment
+venv/
+
+# Node.js dependencies
+frontend/node_modules/
+
+# Frontend build output
+frontend/dist/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Runtime files
+dqt_server.pid
+
+# Logs
+logs/*.log
+
+# Uploaded data and results
+data
+
+# Database
+*.sqlite
+*.db
+
+logs
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Environment
+.env
+.env.local
