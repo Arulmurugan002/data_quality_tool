@@ -4,14 +4,17 @@ upload.py
 FastAPI route for file upload.
 Handles multipart file uploads (.csv, .xlsx, .xls) and saves
 them to the correct team input directory.
+Now also captures file_last_modified from the browser's File API.
 
 Endpoints:
     POST /api/upload/{team_id}  — Upload input file for a team
 """
 
 import os
+from datetime import datetime
+from typing import Optional
 
-from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends
 from sqlalchemy.orm import Session
 
 from backend.models.database import get_db
@@ -48,7 +51,8 @@ MAX_FILE_SIZE = 50 * 1024 * 1024
     summary="Upload input file for a team",
     description=(
         "Upload a .csv, .xlsx, or .xls file to the specified team's "
-        "input directory. The file will be used for quality assessment."
+        "input directory. Optionally includes file_last_modified "
+        "(epoch ms) from the browser's File.lastModified property."
     ),
 )
 async def upload_file(
@@ -57,12 +61,20 @@ async def upload_file(
         ...,
         description="Input file (.csv, .xlsx, or .xls)",
     ),
+    file_last_modified: Optional[str] = Form(
+        None,
+        description=(
+            "File's last modified timestamp from user's PC "
+            "(epoch milliseconds from JavaScript File.lastModified)"
+        ),
+    ),
     db: Session = Depends(get_db),
 ) -> UploadResponse:
     """
     @brief Upload an input file for a specific team.
     @param team_id The team identifier (e.g., "wp" or "se").
     @param file The uploaded file (multipart form data).
+    @param file_last_modified Epoch ms from browser's File.lastModified.
     @param db Database session (injected by FastAPI).
     @return UploadResponse with filename, size, path, and message.
     @raises HTTPException 400 if file extension is not allowed.
@@ -99,12 +111,24 @@ async def upload_file(
     # -------------------------------------------------------------------------
     # Validate: team_id exists
     # -------------------------------------------------------------------------
-    team_cfg, error = team_cfg, error = service.get_team_config(team_id)
+    team_cfg, error = service.get_team_config(team_id)
     if team_cfg is None:
         raise HTTPException(
             status_code=404,
             detail=f"Team '{team_id}' not found in configuration.",
         )
+
+    # -------------------------------------------------------------------------
+    # Parse file_last_modified from browser (epoch milliseconds → datetime)
+    # -------------------------------------------------------------------------
+    parsed_file_modified = None
+    if file_last_modified:
+        try:
+            epoch_ms = int(float(file_last_modified))
+            parsed_file_modified = datetime.fromtimestamp(epoch_ms / 1000.0)
+        except (ValueError, TypeError, OSError):
+            # If parsing fails, silently ignore — not critical
+            parsed_file_modified = None
 
     # -------------------------------------------------------------------------
     # Read file content and validate size
@@ -155,6 +179,7 @@ async def upload_file(
         file_size=file_size,
         file_path=file_path,
         team_id=team_id,
+        file_last_modified=parsed_file_modified,
         message=(
             f"File '{filename}' uploaded successfully "
             f"for team '{team_cfg['name']}' "

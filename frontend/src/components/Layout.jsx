@@ -8,7 +8,7 @@
  * Features:
  *   - Responsive sidebar (collapsible on small screens)
  *   - Active route highlighting
- *   - Siemens branding in AppBar
+ *   - DQT branding in AppBar and Sidebar
  *   - Smooth transitions
  */
 
@@ -38,7 +38,10 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import HistoryIcon from '@mui/icons-material/History';
 import SettingsIcon from '@mui/icons-material/Settings';
-import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
+import FactCheckIcon from '@mui/icons-material/FactCheck';
+
+// Custom DQT logo
+import DqtLogo from './DqtLogo';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -49,6 +52,11 @@ const DRAWER_WIDTH = 240;
 
 /** Sidebar width when collapsed */
 const DRAWER_WIDTH_COLLAPSED = 68;
+
+/** Application branding */
+const APP_NAME = 'DQT – Data Quality Tool';
+const APP_SUBTITLE = 'ServiceNow Quality & Compliance';
+const APP_VERSION = 'v2.0.0';
 
 /** Navigation items */
 const NAV_ITEMS = [
@@ -63,7 +71,13 @@ const NAV_ITEMS = [
     path: '/assess',
     icon: <AssessmentIcon />,
     description: 'Upload & assess files',
-  },,
+  },
+  {
+    label: 'Ticket Compliance',
+    path: '/compliance',
+    icon: <FactCheckIcon />,
+    description: 'Active ticket scoring',
+  },
   {
     label: 'History',
     path: '/history',
@@ -145,44 +159,64 @@ function Layout() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: sidebarOpen ? 'space-between' : 'center',
-          px: sidebarOpen ? 2 : 1,
+          px: sidebarOpen ? 1.5 : 1,
           py: 1.5,
-          minHeight: 64,
+          minHeight: 96,
         }}
       >
         {sidebarOpen && (
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <HealthAndSafetyIcon
-              sx={{ color: 'primary.main', fontSize: 28 }}
-            />
-            <Box>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.2,
+              minWidth: 0,
+            }}
+          >
+            {/* Custom neutral DQT logo */}
+            <DqtLogo size={70} />
+
+            {/* App branding */}
+            <Box sx={{ minWidth: 0 }}>
               <Typography
                 variant="subtitle2"
+                title={APP_NAME}
                 sx={{
-                  fontWeight: 700,
+                  fontWeight: 800,
                   color: 'primary.main',
-                  fontSize: '0.75rem',
+                  fontSize: '0.78rem',
                   lineHeight: 1.2,
+                  letterSpacing: '0.1px',
+                  whiteSpace: 'normal',
                 }}
               >
-                SIEMENS
+                {APP_NAME}
               </Typography>
+
               <Typography
                 variant="caption"
+                title={APP_SUBTITLE}
                 sx={{
+                  display: 'block',
                   color: 'text.secondary',
-                  fontSize: '0.65rem',
-                  lineHeight: 1.2,
+                  fontSize: '0.62rem',
+                  lineHeight: 1.25,
+                  mt: 0.25,
+                  whiteSpace: 'normal',
                 }}
               >
-                Data Quality Tool
+                {APP_SUBTITLE}
               </Typography>
             </Box>
           </Box>
         )}
 
         {!isMobile && (
-          <IconButton onClick={toggleSidebar} size="small">
+          <IconButton
+            onClick={toggleSidebar}
+            size="small"
+            aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+          >
             {sidebarOpen ? <ChevronLeftIcon /> : <MenuIcon />}
           </IconButton>
         )}
@@ -249,7 +283,7 @@ function Layout() {
             variant="caption"
             sx={{ color: 'text.secondary', fontSize: '0.65rem' }}
           >
-            DQT v2.0.0
+            DQT {APP_VERSION}
           </Typography>
         </Box>
       )}
@@ -267,7 +301,7 @@ function Layout() {
       <AppBar
         position="fixed"
         sx={{
-          zIndex: (theme) => theme.zIndex.drawer + 1,
+          zIndex: (muiTheme) => muiTheme.zIndex.drawer + 1,
           ml: isMobile ? 0 : `${currentDrawerWidth}px`,
           width: isMobile ? '100%' : `calc(100% - ${currentDrawerWidth}px)`,
           transition: 'width 0.2s ease, margin-left 0.2s ease',
@@ -281,6 +315,7 @@ function Layout() {
               edge="start"
               onClick={toggleSidebar}
               sx={{ mr: 2 }}
+              aria-label="Open sidebar"
             >
               <MenuIcon />
             </IconButton>
@@ -297,25 +332,8 @@ function Layout() {
               fontSize: '1rem',
             }}
           >
-            Data Quality Assessment Tool
+            {APP_NAME}
           </Typography>
-
-          {/* Right side — version badge */}
-          <Box
-            sx={{
-              backgroundColor: 'rgba(255, 255, 255, 0.15)',
-              borderRadius: 2,
-              px: 1.5,
-              py: 0.5,
-            }}
-          >
-            <Typography
-              variant="caption"
-              sx={{ color: 'white', fontWeight: 600, fontSize: '0.7rem' }}
-            >
-              v2.0.0
-            </Typography>
-          </Box>
         </Toolbar>
       </AppBar>
 
@@ -358,7 +376,7 @@ function Layout() {
           }}
         >
           {/* Spacer for AppBar height */}
-          <Toolbar />
+          
           {sidebarContent}
         </Drawer>
       )}

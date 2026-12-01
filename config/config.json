@@ -14,6 +14,68 @@
             "grammar": 0.1
         }
     },
+    "compliance": {
+        "enabled": true,
+        "description": "Ticket compliance scoring for active tickets (Open, In Progress, On Hold, New)",
+        "thresholds": {
+            "work_notes_freshness_days": 5,
+            "aged_ticket_days": 7
+        },
+        "scoring": {
+            "reopen_check": {
+                "label": "Reopen Check",
+                "description": "1 if ticket was NOT reopened, 0 if reopened",
+                "max_score": 1
+            },
+            "work_notes_update": {
+                "label": "Work Notes Update",
+                "description": "1 if work notes updated within threshold days, 0 otherwise",
+                "max_score": 1
+            },
+            "aged_ticket": {
+                "label": "Aged Ticket",
+                "description": "1 if ticket open within threshold days, 0 if aged beyond",
+                "max_score": 1
+            }
+        },
+        "max_total_score": 3,
+        "active_states": [
+            "In Progress",
+            "On Hold",
+            "New",
+            "Open"
+        ],
+        "excluded_states": [
+            "Closed",
+            "Resolved",
+            "Canceled"
+        ],
+        "column_mapping": {
+            "ticket_number": "Number",
+            "state": "State",
+            "opened": "Opened",
+            "updated": "Updated",
+            "assigned_to": "Assigned to ",
+            "assignment_group": "Assignment group",
+            "reopen_count": "Reopen count",
+            "last_reopened_at": "Last reopened at",
+            "last_reopened_by": "Last reopened by",
+            "work_notes": "Work notes",
+            "priority": "Priority",
+            "category": "Category",
+            "short_description": "Short description"
+        },
+        "work_notes_parsing": {
+            "timestamp_pattern": "\\d{4}-\\d{2}-\\d{2}\\s+\\d{1,2}:\\d{2}:\\d{2}\\s+[AP]M",
+            "entry_pattern": "(\\d{4}-\\d{2}-\\d{2}\\s+\\d{1,2}:\\d{2}:\\d{2}\\s+[AP]M)\\s*-\\s*(.+?)\\s*\\(Work notes\\)",
+            "system_user": "System",
+            "timestamp_format": "%Y-%m-%d %I:%M:%S %p"
+        },
+        "export": {
+            "output_dir": "data\\output\\compliance_reports",
+            "filename_prefix": "compliance_report"
+        }
+    },
     "teams": {
         "wp": {
             "name": "Windpower",
@@ -28,7 +90,7 @@
         },
         "se": {
             "name": "Siemens Energy",
-            "enabled": true,
+            "enabled": false,
             "input_dir": "data\\input\\se_data",
             "output_dir": "data\\output\\se_output",
             "input_file": "se_april_may_26.csv",

@@ -1,57 +1,65 @@
 /**
  * theme.js
  * ========
- * Material UI theme customization with Siemens brand colors.
- * Provides consistent styling across all components including
- * typography, colors, card styles, button variants, and data grid.
+ * Material UI theme customization for DQT – Data Quality Tool.
  *
- * Usage:
- *   import theme from './theme';
- *   <ThemeProvider theme={theme}>
- *     <App />
- *   </ThemeProvider>
+ * Design goal:
+ * - Clean enterprise dashboard look
+ * - Softer colors for client-facing presentation
+ * - Professional teal/blue palette without overly dark visual weight
+ * - Consistent styling across cards, buttons, charts, tables, and navigation
  */
 
 import { createTheme } from '@mui/material/styles';
 
 // ---------------------------------------------------------------------------
-// Siemens brand color palette
+// DQT enterprise color palette
 // ---------------------------------------------------------------------------
 
-const SIEMENS_COLORS = {
-  // Primary — Siemens Petrol (official brand color)
-  petrol: '#009999',
-  petrolDark: '#007A7A',
-  petrolLight: '#33ADAD',
-  petrolLighter: '#E6F5F5',
+const DQT_COLORS = {
+  // Primary — softer enterprise teal
+  petrol: '#008C8C',
+  petrolDark: '#007575',
+  petrolLight: '#33A3A3',
+  petrolLighter: '#E6F7F7',
 
-  // Secondary — Siemens Dark Blue
-  darkBlue: '#003366',
-  darkBlueDark: '#002244',
-  darkBlueLight: '#335C85',
+  // Secondary — softened enterprise blue for header/appbar
+  darkBlue: '#006B6B',
+  darkBlueDark: '#005A5A',
+  darkBlueLight: '#1A8A8A',
+  darkBlueLighter: '#E6F7F7',
 
-  // Accent
-  coral: '#FF6B6B',
-  amber: '#FFB347',
-  green: '#4CAF50',
+  // Accent colors — softened for client dashboard UI
+  coral: '#EF5350',
+  coralLight: '#FDECEC',
+  amber: '#F9A825',
+  amberLight: '#FFF7E0',
+  green: '#43A047',
   greenLight: '#E8F5E9',
 
   // Neutrals
   white: '#FFFFFF',
-  offWhite: '#F8F9FA',
-  lightGray: '#F0F2F5',
-  mediumGray: '#E0E3E8',
-  gray: '#9E9E9E',
-  darkGray: '#616161',
-  charcoal: '#2D3436',
-  black: '#1A1A2E',
+  offWhite: '#F8FAFC',
+  lightGray: '#F1F5F9',
+  mediumGray: '#E2E8F0',
+  gray: '#94A3B8',
+  darkGray: '#64748B',
+  charcoal: '#1E293B',
+  black: '#0F172A',
 
-  // Rating colors (1-5 scale)
-  rating1: '#E53935', // Very Poor — Red
-  rating2: '#FB8C00', // Poor — Orange
-  rating3: '#FDD835', // Fair — Yellow
-  rating4: '#7CB342', // Good — Light Green
-  rating5: '#43A047', // Excellent — Green
+  // Rating colors (1-5 scale) — softer chart colors
+  rating1: '#E53935', // Very Poor — red
+  rating2: '#FB8C00', // Poor — orange
+  rating3: '#FDD835', // Fair — yellow
+  rating4: '#8BC34A', // Good — softer green
+  rating5: '#66BB6A', // Excellent — medium green
+
+  // Chart colors — softer and balanced
+  chartTeal: '#00A6A6',
+  chartBlue: '#1976A3',
+  chartCoral: '#FF6B6B',
+  chartAmber: '#FFB347',
+  chartGreen: '#66BB6A',
 };
 
 // ---------------------------------------------------------------------------
@@ -66,57 +74,68 @@ const theme = createTheme({
     mode: 'light',
 
     primary: {
-      main: SIEMENS_COLORS.petrol,
-      dark: SIEMENS_COLORS.petrolDark,
-      light: SIEMENS_COLORS.petrolLight,
-      contrastText: SIEMENS_COLORS.white,
+      main: DQT_COLORS.petrol,
+      dark: DQT_COLORS.petrolDark,
+      light: DQT_COLORS.petrolLight,
+      contrastText: DQT_COLORS.white,
     },
 
     secondary: {
-      main: SIEMENS_COLORS.darkBlue,
-      dark: SIEMENS_COLORS.darkBlueDark,
-      light: SIEMENS_COLORS.darkBlueLight,
-      contrastText: SIEMENS_COLORS.white,
+      main: DQT_COLORS.darkBlue,
+      dark: DQT_COLORS.darkBlueDark,
+      light: DQT_COLORS.darkBlueLight,
+      contrastText: DQT_COLORS.white,
     },
 
     error: {
-      main: SIEMENS_COLORS.coral,
+      main: DQT_COLORS.coral,
+      light: DQT_COLORS.coralLight,
     },
 
     warning: {
-      main: SIEMENS_COLORS.amber,
+      main: DQT_COLORS.amber,
+      light: DQT_COLORS.amberLight,
     },
 
     success: {
-      main: SIEMENS_COLORS.green,
+      main: DQT_COLORS.green,
+      light: DQT_COLORS.greenLight,
     },
 
     background: {
-      default: SIEMENS_COLORS.lightGray,
-      paper: SIEMENS_COLORS.white,
+      default: DQT_COLORS.lightGray,
+      paper: DQT_COLORS.white,
     },
 
     text: {
-      primary: SIEMENS_COLORS.charcoal,
-      secondary: SIEMENS_COLORS.darkGray,
+      primary: DQT_COLORS.charcoal,
+      secondary: DQT_COLORS.darkGray,
     },
 
-    divider: SIEMENS_COLORS.mediumGray,
+    divider: DQT_COLORS.mediumGray,
 
     // Custom colors accessible via theme.palette.rating
     rating: {
-      1: SIEMENS_COLORS.rating1,
-      2: SIEMENS_COLORS.rating2,
-      3: SIEMENS_COLORS.rating3,
-      4: SIEMENS_COLORS.rating4,
-      5: SIEMENS_COLORS.rating5,
+      1: DQT_COLORS.rating1,
+      2: DQT_COLORS.rating2,
+      3: DQT_COLORS.rating3,
+      4: DQT_COLORS.rating4,
+      5: DQT_COLORS.rating5,
     },
 
-    // Custom colors accessible via theme.palette.siemens
+    // Custom DQT colors accessible via theme.palette.dqt
+    dqt: {
+      teal: DQT_COLORS.petrol,
+      tealLight: DQT_COLORS.petrolLighter,
+      blue: DQT_COLORS.darkBlue,
+      blueLight: DQT_COLORS.darkBlueLighter,
+    },
+
+    // Backward compatibility for existing code that references theme.palette.siemens
     siemens: {
-      petrol: SIEMENS_COLORS.petrol,
-      petrolLight: SIEMENS_COLORS.petrolLighter,
-      darkBlue: SIEMENS_COLORS.darkBlue,
+      petrol: DQT_COLORS.petrol,
+      petrolLight: DQT_COLORS.petrolLighter,
+      darkBlue: DQT_COLORS.darkBlue,
     },
   },
 
@@ -135,31 +154,31 @@ const theme = createTheme({
     h4: {
       fontWeight: 700,
       fontSize: '1.75rem',
-      color: SIEMENS_COLORS.charcoal,
+      color: DQT_COLORS.charcoal,
     },
 
     h5: {
       fontWeight: 600,
       fontSize: '1.35rem',
-      color: SIEMENS_COLORS.charcoal,
+      color: DQT_COLORS.charcoal,
     },
 
     h6: {
       fontWeight: 600,
       fontSize: '1.1rem',
-      color: SIEMENS_COLORS.charcoal,
+      color: DQT_COLORS.charcoal,
     },
 
     subtitle1: {
       fontWeight: 500,
       fontSize: '0.95rem',
-      color: SIEMENS_COLORS.darkGray,
+      color: DQT_COLORS.darkGray,
     },
 
     subtitle2: {
       fontWeight: 500,
       fontSize: '0.85rem',
-      color: SIEMENS_COLORS.gray,
+      color: DQT_COLORS.darkGray,
     },
 
     body1: {
@@ -195,20 +214,20 @@ const theme = createTheme({
     MuiAppBar: {
       styleOverrides: {
         root: {
-          backgroundColor: SIEMENS_COLORS.darkBlue,
-          boxShadow: '0 2px 8px rgba(0, 51, 102, 0.15)',
+          backgroundColor: DQT_COLORS.darkBlue,
+          boxShadow: '0 2px 10px rgba(7, 89, 133, 0.18)',
         },
       },
     },
 
     // -----------------------------------------------------------------------
-    // Drawer (Sidebar)
+    // Drawer / Sidebar
     // -----------------------------------------------------------------------
     MuiDrawer: {
       styleOverrides: {
         paper: {
-          backgroundColor: SIEMENS_COLORS.white,
-          borderRight: `1px solid ${SIEMENS_COLORS.mediumGray}`,
+          backgroundColor: DQT_COLORS.white,
+          borderRight: `1px solid ${DQT_COLORS.mediumGray}`,
         },
       },
     },
@@ -220,11 +239,11 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 12,
-          boxShadow: '0 2px 12px rgba(0, 0, 0, 0.06)',
-          border: `1px solid ${SIEMENS_COLORS.mediumGray}`,
-          transition: 'box-shadow 0.2s ease-in-out',
+          boxShadow: '0 2px 12px rgba(15, 23, 42, 0.06)',
+          border: `1px solid ${DQT_COLORS.mediumGray}`,
+          transition: 'box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out',
           '&:hover': {
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
+            boxShadow: '0 4px 18px rgba(15, 23, 42, 0.09)',
           },
         },
       },
@@ -254,7 +273,7 @@ const theme = createTheme({
           borderRadius: 12,
         },
         elevation1: {
-          boxShadow: '0 2px 12px rgba(0, 0, 0, 0.06)',
+          boxShadow: '0 2px 12px rgba(15, 23, 42, 0.06)',
         },
       },
     },
@@ -268,18 +287,18 @@ const theme = createTheme({
           borderRadius: 8,
           padding: '8px 20px',
           fontSize: '0.85rem',
-          fontWeight: 600,
+          fontWeight: 700,
         },
         contained: {
           boxShadow: 'none',
           '&:hover': {
-            boxShadow: '0 2px 8px rgba(0, 153, 153, 0.3)',
+            boxShadow: '0 2px 8px rgba(0, 140, 140, 0.24)',
           },
         },
         outlined: {
-          borderWidth: 2,
+          borderWidth: 1.5,
           '&:hover': {
-            borderWidth: 2,
+            borderWidth: 1.5,
           },
         },
       },
@@ -300,8 +319,8 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 8,
-          fontWeight: 500,
-          fontSize: '0.8rem',
+          fontWeight: 600,
+          fontSize: '0.78rem',
         },
       },
     },
@@ -358,11 +377,11 @@ const theme = createTheme({
     MuiTableHead: {
       styleOverrides: {
         root: {
-          backgroundColor: SIEMENS_COLORS.petrolLighter,
+          backgroundColor: DQT_COLORS.petrolLighter,
           '& .MuiTableCell-head': {
             fontWeight: 700,
             fontSize: '0.8rem',
-            color: SIEMENS_COLORS.darkBlue,
+            color: DQT_COLORS.darkBlue,
             textTransform: 'uppercase',
             letterSpacing: '0.5px',
           },
@@ -374,17 +393,17 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           '&:nth-of-type(even)': {
-            backgroundColor: SIEMENS_COLORS.offWhite,
+            backgroundColor: DQT_COLORS.offWhite,
           },
           '&:hover': {
-            backgroundColor: SIEMENS_COLORS.petrolLighter,
+            backgroundColor: DQT_COLORS.petrolLighter,
           },
         },
       },
     },
 
     // -----------------------------------------------------------------------
-    // Data Grid (MUI X)
+    // Data Grid
     // -----------------------------------------------------------------------
     MuiDataGrid: {
       styleOverrides: {
@@ -392,21 +411,21 @@ const theme = createTheme({
           border: 'none',
           borderRadius: 12,
           '& .MuiDataGrid-columnHeaders': {
-            backgroundColor: SIEMENS_COLORS.petrolLighter,
-            borderBottom: `2px solid ${SIEMENS_COLORS.petrol}`,
+            backgroundColor: DQT_COLORS.petrolLighter,
+            borderBottom: `2px solid ${DQT_COLORS.petrol}`,
             fontSize: '0.8rem',
             fontWeight: 700,
-            color: SIEMENS_COLORS.darkBlue,
+            color: DQT_COLORS.darkBlue,
           },
           '& .MuiDataGrid-cell': {
             fontSize: '0.825rem',
-            borderBottom: `1px solid ${SIEMENS_COLORS.mediumGray}`,
+            borderBottom: `1px solid ${DQT_COLORS.mediumGray}`,
           },
           '& .MuiDataGrid-row:hover': {
-            backgroundColor: SIEMENS_COLORS.petrolLighter,
+            backgroundColor: DQT_COLORS.petrolLighter,
           },
           '& .MuiDataGrid-footerContainer': {
-            borderTop: `2px solid ${SIEMENS_COLORS.mediumGray}`,
+            borderTop: `2px solid ${DQT_COLORS.mediumGray}`,
           },
         },
       },
@@ -418,7 +437,7 @@ const theme = createTheme({
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
-          backgroundColor: SIEMENS_COLORS.darkBlue,
+          backgroundColor: DQT_COLORS.darkBlue,
           fontSize: '0.75rem',
           borderRadius: 6,
           padding: '6px 12px',
@@ -479,13 +498,13 @@ const theme = createTheme({
           borderRadius: 8,
           margin: '2px 8px',
           '&.Mui-selected': {
-            backgroundColor: SIEMENS_COLORS.petrolLighter,
-            color: SIEMENS_COLORS.petrol,
+            backgroundColor: DQT_COLORS.petrolLighter,
+            color: DQT_COLORS.petrol,
             '&:hover': {
-              backgroundColor: SIEMENS_COLORS.petrolLighter,
+              backgroundColor: DQT_COLORS.petrolLighter,
             },
             '& .MuiListItemIcon-root': {
-              color: SIEMENS_COLORS.petrol,
+              color: DQT_COLORS.petrol,
             },
           },
         },
@@ -495,15 +514,15 @@ const theme = createTheme({
 });
 
 // ---------------------------------------------------------------------------
-// Export rating colors for use in components
+// Export chart colors for use in components
 // ---------------------------------------------------------------------------
 
 export const RATING_COLORS = {
-  1: SIEMENS_COLORS.rating1,
-  2: SIEMENS_COLORS.rating2,
-  3: SIEMENS_COLORS.rating3,
-  4: SIEMENS_COLORS.rating4,
-  5: SIEMENS_COLORS.rating5,
+  1: DQT_COLORS.rating1,
+  2: DQT_COLORS.rating2,
+  3: DQT_COLORS.rating3,
+  4: DQT_COLORS.rating4,
+  5: DQT_COLORS.rating5,
 };
 
 export const RATING_LABELS = {
@@ -515,11 +534,11 @@ export const RATING_LABELS = {
 };
 
 export const CHART_COLORS = [
-  SIEMENS_COLORS.petrol,
-  SIEMENS_COLORS.darkBlue,
-  SIEMENS_COLORS.coral,
-  SIEMENS_COLORS.amber,
-  SIEMENS_COLORS.green,
+  DQT_COLORS.chartTeal,
+  DQT_COLORS.chartBlue,
+  DQT_COLORS.chartCoral,
+  DQT_COLORS.chartAmber,
+  DQT_COLORS.chartGreen,
 ];
 
 export default theme;

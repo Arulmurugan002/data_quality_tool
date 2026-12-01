@@ -228,18 +228,48 @@ class AssessmentService:
                 return None, str(error)
 
             # -----------------------------------------------------------------
-            # Step 5: Run assessment
+            # Step 5: Run quality assessment
             # -----------------------------------------------------------------
-            results_df, error = self.__assessor.assess_dataframe(team_id, df)
-            if results_df is None:
+            # Business rule:
+            # Quality assessment should run only for completed tickets because
+            # resolution note quality is meaningful only for Resolved/Closed
+            # tickets. Active tickets are handled separately by the compliance
+            # assessment pipeline.
+            quality_df, filter_error = self.__filter_quality_assessment_tickets(
+                df
+            )
+
+            if filter_error:
                 self.__update_assessment_failed(
-                    db, assessment, f"Assessment failed: {error}"
+                    db,
+                    assessment,
+                    f"Quality ticket filtering failed: {filter_error}",
                 )
                 if input_filename and input_filename != original_filename:
                     self.__config_manager.set_team_input_file(
                         team_id, original_filename
                     )
-                return None, str(error)
+                return None, str(filter_error)
+
+            if quality_df.empty:
+                self.__logger.warning(
+                    "No Resolved/Closed tickets found for quality assessment. "
+                    "Assessment will complete with zero quality-assessed tickets."
+                )
+                results_df = pd.DataFrame()
+            else:
+                results_df, error = self.__assessor.assess_dataframe(
+                    team_id, quality_df
+                )
+                if results_df is None:
+                    self.__update_assessment_failed(
+                        db, assessment, f"Assessment failed: {error}"
+                    )
+                    if input_filename and input_filename != original_filename:
+                        self.__config_manager.set_team_input_file(
+                            team_id, original_filename
+                        )
+                    return None, str(error)
 
             # -----------------------------------------------------------------
             # Step 6: Write output .xlsx file
@@ -287,7 +317,10 @@ class AssessmentService:
             # -----------------------------------------------------------------
             # Step 9: Store results in database
             # -----------------------------------------------------------------
-            total_input: int = int(self.__assessor.get_total_input_count())
+            # Keep total_input_count as the full uploaded file count.
+            # Assessed count should represent only quality-assessed tickets,
+            # which are now limited to Resolved/Closed tickets.
+            total_input: int = len(df)
             system_closed: int = int(self.__assessor.get_system_closed_count())
             assessed_count: int = len(results_df) if not results_df.empty else 0
 
@@ -587,6 +620,73 @@ class AssessmentService:
     # PRIVATE METHODS
     # =========================================================================
 
+    def __filter_quality_assessment_tickets(
+        self, df: pd.DataFrame) -> tuple[pd.DataFrame, Optional[str]]:
+        """
+        @brief Filter tickets applicable for quality assessment.
+        @param df Uploaded ServiceNow incident dataframe.
+        @return Tuple containing:
+                - Filtered dataframe containing only Resolved/Closed tickets.
+                - Error message if state column is missing, otherwise None.
+
+        @details
+        Quality assessment should evaluate only completed tickets because
+        resolution note quality is meaningful only after a ticket is resolved
+        or closed.
+
+        Supported state columns:
+            - State
+            - Incident state
+
+        Included states:
+            - Resolved
+            - Closed
+        """
+        if df is None or df.empty:
+            return pd.DataFrame(), None
+
+        # Prefer "State" because the current ServiceNow export uses it.
+        # Keep "Incident state" as fallback for older/export-specific formats.
+        state_column: Optional[str] = None
+
+        for candidate in ["State", "Incident state"]:
+            if candidate in df.columns:
+                state_column = candidate
+                break
+
+        if state_column is None:
+            return (
+                pd.DataFrame(),
+                "Missing required state column for quality filtering. "
+                "Expected 'State' or 'Incident state'.",
+            )
+
+        allowed_quality_states = {"resolved", "closed"}
+
+        # Normalize state values safely:
+        # - handle null values
+        # - trim spaces
+        # - make comparison case-insensitive
+        normalized_state = (
+            df[state_column]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+            .str.lower()
+        )
+
+        quality_df = df[normalized_state.isin(allowed_quality_states)].copy()
+
+        self.__logger.info(
+            "Quality assessment ticket filter applied | "
+            f"State column: {state_column} | "
+            f"Input rows: {len(df)} | "
+            f"Quality eligible rows: {len(quality_df)} | "
+            f"Excluded rows: {len(df) - len(quality_df)}"
+        )
+
+        return quality_df, None
+    
     def __store_results(
         self, db: Session, assessment_id: int, results_df: pd.DataFrame
     ) -> None:

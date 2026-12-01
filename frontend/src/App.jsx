@@ -29,6 +29,9 @@ import AssessPage from './pages/AssessPage';
 import ResultsPage from './pages/ResultsPage';
 import HistoryPage from './pages/HistoryPage';
 import ConfigPage from './pages/ConfigPage';
+// ── Ticket Compliance page ────────────────────────────────────────────
+import TicketCompliancePage from './pages/TicketCompliancePage';
+// ───────────────────────────────────────────────────────────────────────────
 
 /**
  * @brief Root application component.
@@ -88,6 +91,10 @@ function App() {
             <Route path="results/:assessmentId" element={<ResultsPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="config" element={<ConfigPage />} />
+
+            {/* ── Ticket Compliance route ──────────────────────────── */}
+            <Route path="compliance" element={<TicketCompliancePage />} />
+            {/* ──────────────────────────────────────────────────────────── */}
 
             {/* Catch-all — redirect unknown routes to dashboard */}
             <Route path="*" element={<Navigate to="/dashboard" replace />} />

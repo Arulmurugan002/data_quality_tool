@@ -34,6 +34,7 @@ from backend.routes.results import router as results_router
 from backend.routes.dashboard import router as dashboard_router
 from backend.routes.config_routes import router as config_router
 from backend.routes.history import router as history_router
+from backend.routes.ticket_compliance import router as compliance_router
 
 # ---------------------------------------------------------------------------
 # Path to the built React frontend
@@ -185,6 +186,7 @@ app.include_router(results_router)
 app.include_router(dashboard_router)
 app.include_router(config_router)
 app.include_router(history_router)
+app.include_router(compliance_router)
 
 # ---------------------------------------------------------------------------
 # Health check endpoint
